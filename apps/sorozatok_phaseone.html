@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorozatok (1. fázis) – Digitális Gyakorló Felmérő</title>
 
-    <!-- Hibrid MathJax Konfiguráció -->
+    <!-- Hibrid MathJax Konfiguráció (offline / online fallback) -->
     <script>
       window.MathJax = {
         tex: {
@@ -13,10 +13,32 @@
           displayMath: [['$$', '$$'], ['\\[', '\\]']],
           processEscapes: true
         },
-        svg: { fontCache: 'global' }
+        svg: { fontCache: 'global' },
+        startup: {
+          pageReady: function() {
+            return MathJax.startup.defaultPageReady().then(function() {
+              if (typeof typesetMath === 'function') {
+                typesetMath();
+              }
+            });
+          }
+        }
       };
     </script>
-    <script id="MathJax-script" async src="/mathjax/tex-svg.js" onerror="this.onerror=null; this.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';"></script>
+    <script>
+      (function() {
+        var local = document.createElement('script');
+        local.src = '/mathjax/tex-svg.js';
+        local.async = true;
+        local.onerror = function() {
+          var cdn = document.createElement('script');
+          cdn.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+          cdn.async = true;
+          document.head.appendChild(cdn);
+        };
+        document.head.appendChild(local);
+      })();
+    </script>
 
     <style>
         :root {
@@ -653,7 +675,6 @@
 
         function parseNumber(raw) {
             if (!raw || raw.trim() === "") return null;
-            // Tisztítás: szóközök, pont a sorszámnál (pl. "6."), vessző -> pont, Unicode mínusz -> kötőjel
             let cleaned = raw.trim()
                 .replace(/−/g, "-")
                 .replace(/\s+/g, "")
@@ -789,7 +810,6 @@
             let penaltyApplied = false;
 
             if (task.answers.length === 1) {
-                // Egymegoldásos feladat (max 2 pont)
                 const correctVal = task.answers[0];
                 const isN1Correct = n1 !== null && !Number.isNaN(n1) && Math.abs(n1 - correctVal) < 1e-9;
                 const isN2Correct = hasSecond && n2 !== null && !Number.isNaN(n2) && Math.abs(n2 - correctVal) < 1e-9;
@@ -803,10 +823,9 @@
                         note = "Nem megfelelő válasz.";
                     }
                 } else {
-                    // Két megoldást adott meg egymegoldásos feladatnál -> 1 büntetőpont
                     penaltyApplied = true;
                     if (isN1Correct || isN2Correct) {
-                        points = 1; // 2 pont - 1 büntetőpont
+                        points = 1;
                         note = "A helyes válasz megvolt, de felesleges második megoldást is megadtál (−1 büntetőpont).";
                     } else {
                         points = 0;
@@ -814,7 +833,6 @@
                     }
                 }
             } else {
-                // Kétmegoldásos feladat (8. feladat, max 3 pont)
                 const [c1, c2] = task.answers;
                 const found = new Set();
                 if (n1 !== null && !Number.isNaN(n1)) {
@@ -901,7 +919,6 @@
             window.scrollTo(0, 0);
         }
 
-        // Enter billentyű kezelése a gyors haladáshoz
         ans1.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 e.preventDefault();
