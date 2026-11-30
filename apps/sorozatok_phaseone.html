@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorozatok (1. fázis) – Digitális Gyakorló Felmérő</title>
+
+    <!-- Hibrid MathJax Konfiguráció -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script id="MathJax-script" async src="/mathjax/tex-svg.js" onerror="this.onerror=null; this.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';"></script>
+
+    <style>
+        :root {
+            --bg-paper: #f8fbff;
+            --grid-line: rgba(135, 195, 235, 0.35);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #e2e8f0;
+            --secondary-hover: #cbd5e1;
+            --accent-warn-bg: #fef9c3;
+            --accent-warn-border: #eab308;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --orange: #ea580c;
+            --orange-bg: #ffedd5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-paper);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 28px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 820px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            overflow: hidden;
+        }
+
+        .top-bar {
+            background: #eff6ff;
+            border-bottom: 2px solid #bfdbfe;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .top-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e3a8a;
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            width: 140px;
+            height: 10px;
+            background: #dbeafe;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .screen {
+            display: none;
+            padding: 2rem 2rem 2.2rem;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: 1.85rem;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 1rem;
+            font-size: 1.35rem;
+            color: #1e3a8a;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .notice-box {
+            background: var(--accent-warn-bg);
+            border-left: 6px solid var(--accent-warn-border);
+            border-radius: 0 10px 10px 0;
+            padding: 1.15rem 1.3rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: #422006;
+        }
+
+        .notice-box strong {
+            color: #713f12;
+        }
+
+        .rules-list {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 1.1rem 1.4rem 1.1rem 2.2rem;
+            margin: 0 0 1.8rem;
+            line-height: 1.65;
+            font-size: 1rem;
+            color: #334155;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .task-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+        }
+
+        .task-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1.6rem;
+            margin-bottom: 1.6rem;
+            font-size: 1.3rem;
+            line-height: 1.65;
+            color: #0f172a;
+        }
+
+        .inputs-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .answer-input {
+            width: 100%;
+            max-width: 320px;
+            padding: 0.85rem 1rem;
+            font-size: 1.25rem;
+            border: 2px solid #94a3b8;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .answer-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .second-input-wrap {
+            display: none;
+            padding: 1rem;
+            background: #f0f9ff;
+            border: 1px dashed #38bdf8;
+            border-radius: 12px;
+        }
+
+        .second-input-wrap.open {
+            display: flex;
+        }
+
+        .toggle-second-btn {
+            align-self: flex-start;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 2px solid #93c5fd;
+            padding: 0.65rem 1.15rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.5rem;
+        }
+
+        .toggle-second-btn:hover {
+            background: #dbeafe;
+        }
+
+        .toggle-second-btn.active {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 0.9rem 1.6rem;
+            font-size: 1.08rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-hover);
+        }
+
+        .btn-finish {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-finish:hover {
+            background: #15803d;
+        }
+
+        .center-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        /* Eredmény képernyő */
+        .score-box {
+            border: 4px solid var(--success);
+            background: var(--success-bg);
+            border-radius: 16px;
+            padding: 1.6rem;
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .score-percent {
+            font-size: 3.1rem;
+            font-weight: 800;
+            color: #14532d;
+            line-height: 1.1;
+        }
+
+        .score-detail {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #166534;
+            margin-top: 0.5rem;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .review-item {
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .review-item.ok {
+            border-left: 6px solid var(--success);
+            background: #f0fdf4;
+        }
+
+        .review-item.partial {
+            border-left: 6px solid var(--orange);
+            background: #fff7ed;
+        }
+
+        .review-item.bad {
+            border-left: 6px solid var(--danger);
+            background: #fef2f2;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .review-meta {
+            font-size: 0.98rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .penalty-tag {
+            display: inline-block;
+            background: var(--orange-bg);
+            color: #9a3412;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            margin-top: 0.35rem;
+        }
+
+        .dot-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .dot-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .dot-btn.current {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .dot-btn.answered {
+            background: #dbeafe;
+            border-color: #60a5fa;
+            color: #1e40af;
+        }
+
+        .dot-btn.current.answered {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0.75rem 0.5rem;
+            }
+            .screen {
+                padding: 1.25rem 1rem 1.5rem;
+            }
+            .task-card {
+                font-size: 1.12rem;
+                padding: 1.15rem;
+            }
+            .answer-input {
+                max-width: 100%;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-row {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <div class="top-bar">
+            <div class="top-title">Számtani és mértani sorozatok – 1. fázis</div>
+            <div class="progress-wrap" id="progressWrap" style="visibility: hidden;">
+                <span id="progressText">1 / 9</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KEZDŐLAP -->
+        <div class="screen active" id="startScreen">
+            <h1>Gyakorló felmérő a dolgozatra</h1>
+            <p class="intro-text">
+                Ez a feladatsor az 1. fázis mind a 9 feladattípusát tartalmazza véletlenszerű sorrendben. Minden feladat külön lapon jelenik meg, és a megoldásaid kiértékelését az utolsó lapon fogod látni.
+            </p>
+
+            <div class="notice-box">
+                <strong>Fontos figyelmeztetés!</strong><br>
+                A feladatsorban előfordulhat olyan feladat, amelynek <strong>két helyes megoldása</strong> is van!
+                Minden feladatnál találsz egy <strong>„+ Második megoldás megadása”</strong> gombot, amellyel ki- és bekapcsolhatod a második beviteli mezőt. Gondold végig alaposan, hogy az adott feladatnál valóban van-e két megoldás!
+            </div>
+
+            <ul class="rules-list">
+                <li><strong>Pontozás:</strong> Összesen <strong>19 pont</strong> szerezhető (8 feladat 2-2 pontos, a kétmegoldásos feladat 3 pontos).</li>
+                <li>Ha a kétmegoldásos feladatnál csak az egyik megoldást találod meg, <strong>2 pontot</strong> kapsz a 3 helyett.</li>
+                <li>Ha egy <strong>egymegoldásos</strong> feladatnál mégis megadsz egy második (felesleges) megoldást, <strong>1 büntetőpont</strong> levonással jár!</li>
+                <li>Bármelyik feladatról tovább- és visszaléphetsz, a végső értékelés csak a 9. feladat után történik meg.</li>
+            </ul>
+
+            <div class="center-actions">
+                <button class="btn btn-primary" onclick="startQuiz()">Felmérő indítása ➔</button>
+            </div>
+        </div>
+
+        <!-- FELADAT LAP -->
+        <div class="screen" id="taskScreen">
+            <div class="dot-nav" id="dotNav"></div>
+
+            <div class="task-header">
+                <span class="task-badge" id="taskNumberBadge">1. feladat</span>
+            </div>
+
+            <div class="task-card" id="taskText"></div>
+
+            <div class="inputs-area">
+                <div class="input-group">
+                    <label for="ans1" id="labelAns1">Megoldás:</label>
+                    <input type="text" id="ans1" class="answer-input" inputmode="text" autocomplete="off" placeholder="Írd be a számot...">
+                </div>
+
+                <div class="input-group second-input-wrap" id="secondInputWrap">
+                    <label for="ans2">Második megoldás:</label>
+                    <input type="text" id="ans2" class="answer-input" inputmode="text" autocomplete="off" placeholder="Írd be a második megoldást...">
+                </div>
+            </div>
+
+            <button type="button" class="toggle-second-btn" id="toggleSecondBtn" onclick="toggleSecondInput()">
+                + Második megoldás megadása
+            </button>
+
+            <div class="nav-row">
+                <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevTask()">← Előző feladat</button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextTask()">Következő feladat →</button>
+            </div>
+        </div>
+
+        <!-- EREDMÉNY LAP -->
+        <div class="screen" id="resultScreen">
+            <h1>Kiértékelés</h1>
+
+            <div class="score-box">
+                <div class="score-percent" id="scorePercent">0%</div>
+                <div class="score-detail" id="scoreDetail">0 / 19 pont</div>
+            </div>
+
+            <h2>Részletes visszajelzés</h2>
+            <div class="review-list" id="reviewList"></div>
+
+            <div class="center-actions">
+                <button type="button" class="btn btn-primary" onclick="restartQuiz()">Újrakezdés</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = [
+            {
+                id: 1,
+                text: "Egy számtani sorozat első tagja $17$, a tizedik tagja pedig $71$. Számítsd ki a sorozat differenciáját!",
+                answers: [6],
+                maxPoints: 2,
+                displayAnswer: "$6$"
+            },
+            {
+                id: 2,
+                text: "Egy mértani sorozat kezdő tagja $5$, kvóciense $3$. A sorozat egyik tagja az $1215$. Hányadik tagja ez a sorozatnak?",
+                answers: [6],
+                maxPoints: 2,
+                displayAnswer: "$6.$ tag"
+            },
+            {
+                id: 3,
+                text: "Egy számtani sorozat első tagja $-11$, különbsége $7$. Határozd meg a sorozat tizennegyedik tagját!",
+                answers: [80],
+                maxPoints: 2,
+                displayAnswer: "$80$"
+            },
+            {
+                id: 4,
+                text: "Egy mértani sorozat kezdő tagja $2$, a negyedik tagja pedig $-250$. Határozd meg a sorozat kvóciensét!",
+                answers: [-5],
+                maxPoints: 2,
+                displayAnswer: "$-5$"
+            },
+            {
+                id: 5,
+                text: "Egy mértani sorozat hatodik tagja $192$, a hányadosa $2$. Számítsd ki a sorozat első tagját!",
+                answers: [6],
+                maxPoints: 2,
+                displayAnswer: "$6$"
+            },
+            {
+                id: 6,
+                text: "Egy csökkenő számtani sorozat első tagja $64$, különbsége $-5$. A sorozat egyik tagja a $9$. Hányadik tagja ez a sorozatnak?",
+                answers: [12],
+                maxPoints: 2,
+                displayAnswer: "$12.$ tag"
+            },
+            {
+                id: 7,
+                text: "Egy mértani sorozat első tagja $4$, kvóciense $3$. Számítsd ki a sorozat ötödik tagját!",
+                answers: [324],
+                maxPoints: 2,
+                displayAnswer: "$324$"
+            },
+            {
+                id: 8,
+                text: "Egy mértani sorozat első tagja $6$, a harmadik tagja pedig $216$. Mennyi lehet a sorozat hányadosa?",
+                answers: [6, -6],
+                maxPoints: 3,
+                displayAnswer: "$6$ és $-6$"
+            },
+            {
+                id: 9,
+                text: "Egy számtani sorozat nyolcadik tagja $53$, a differenciája pedig $8$. Mennyi a sorozat kezdő tagja?",
+                answers: [-3],
+                maxPoints: 2,
+                displayAnswer: "$-3$"
+            }
+        ];
+
+        let currentIndex = 0;
+        let userResponses = tasks.map(() => ({
+            val1: "",
+            val2: "",
+            secondOpen: false
+        }));
+
+        const startScreen = document.getElementById("startScreen");
+        const taskScreen = document.getElementById("taskScreen");
+        const resultScreen = document.getElementById("resultScreen");
+        const progressWrap = document.getElementById("progressWrap");
+        const progressText = document.getElementById("progressText");
+        const progressFill = document.getElementById("progressFill");
+        const dotNav = document.getElementById("dotNav");
+        const taskNumberBadge = document.getElementById("taskNumberBadge");
+        const taskText = document.getElementById("taskText");
+        const ans1 = document.getElementById("ans1");
+        const ans2 = document.getElementById("ans2");
+        const labelAns1 = document.getElementById("labelAns1");
+        const secondInputWrap = document.getElementById("secondInputWrap");
+        const toggleSecondBtn = document.getElementById("toggleSecondBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        function typesetMath() {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+                MathJax.typesetPromise().catch(() => {});
+            }
+        }
+
+        function parseNumber(raw) {
+            if (!raw || raw.trim() === "") return null;
+            // Tisztítás: szóközök, pont a sorszámnál (pl. "6."), vessző -> pont, Unicode mínusz -> kötőjel
+            let cleaned = raw.trim()
+                .replace(/−/g, "-")
+                .replace(/\s+/g, "")
+                .replace(/\.$/, "")
+                .replace(",", ".");
+            if (cleaned === "" || cleaned === "-" || cleaned === "+") return null;
+            const num = Number(cleaned);
+            return Number.isFinite(num) ? num : NaN;
+        }
+
+        function saveCurrentInputs() {
+            userResponses[currentIndex].val1 = ans1.value;
+            userResponses[currentIndex].val2 = ans2.value;
+        }
+
+        function startQuiz() {
+            startScreen.classList.remove("active");
+            resultScreen.classList.remove("active");
+            taskScreen.classList.add("active");
+            progressWrap.style.visibility = "visible";
+            currentIndex = 0;
+            renderTask();
+        }
+
+        function renderDots() {
+            dotNav.innerHTML = "";
+            tasks.forEach((t, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "dot-btn";
+                btn.textContent = t.id;
+                if (idx === currentIndex) btn.classList.add("current");
+                if (userResponses[idx].val1.trim() !== "" || (userResponses[idx].secondOpen && userResponses[idx].val2.trim() !== "")) {
+                    btn.classList.add("answered");
+                }
+                btn.onclick = () => {
+                    saveCurrentInputs();
+                    currentIndex = idx;
+                    renderTask();
+                };
+                dotNav.appendChild(btn);
+            });
+        }
+
+        function updateSecondUI() {
+            const isOpen = userResponses[currentIndex].secondOpen;
+            if (isOpen) {
+                secondInputWrap.classList.add("open");
+                labelAns1.textContent = "Első megoldás:";
+                toggleSecondBtn.textContent = "− Második megoldás elrejtése";
+                toggleSecondBtn.classList.add("active");
+            } else {
+                secondInputWrap.classList.remove("open");
+                labelAns1.textContent = "Megoldás:";
+                toggleSecondBtn.textContent = "+ Második megoldás megadása";
+                toggleSecondBtn.classList.remove("active");
+            }
+        }
+
+        function toggleSecondInput() {
+            saveCurrentInputs();
+            userResponses[currentIndex].secondOpen = !userResponses[currentIndex].secondOpen;
+            if (!userResponses[currentIndex].secondOpen) {
+                userResponses[currentIndex].val2 = "";
+                ans2.value = "";
+            }
+            updateSecondUI();
+            if (userResponses[currentIndex].secondOpen) {
+                ans2.focus();
+            }
+        }
+
+        function renderTask() {
+            const task = tasks[currentIndex];
+            const resp = userResponses[currentIndex];
+
+            taskNumberBadge.textContent = `${task.id}. feladat`;
+            taskText.innerHTML = task.text;
+
+            ans1.value = resp.val1;
+            ans2.value = resp.val2;
+            updateSecondUI();
+
+            progressText.textContent = `${currentIndex + 1} / ${tasks.length}`;
+            progressFill.style.width = `${((currentIndex + 1) / tasks.length) * 100}%`;
+
+            prevBtn.style.visibility = currentIndex === 0 ? "hidden" : "visible";
+
+            if (currentIndex === tasks.length - 1) {
+                nextBtn.textContent = "Felmérő beadása ✓";
+                nextBtn.className = "btn btn-finish";
+            } else {
+                nextBtn.textContent = "Következő feladat →";
+                nextBtn.className = "btn btn-primary";
+            }
+
+            renderDots();
+            typesetMath();
+            ans1.focus();
+            window.scrollTo(0, 0);
+        }
+
+        function prevTask() {
+            if (currentIndex > 0) {
+                saveCurrentInputs();
+                currentIndex--;
+                renderTask();
+            }
+        }
+
+        function nextTask() {
+            saveCurrentInputs();
+            if (currentIndex < tasks.length - 1) {
+                currentIndex++;
+                renderTask();
+            } else {
+                evaluateQuiz();
+            }
+        }
+
+        function evaluateTask(task, resp) {
+            const n1 = parseNumber(resp.val1);
+            const hasSecond = resp.secondOpen && resp.val2.trim() !== "";
+            const n2 = hasSecond ? parseNumber(resp.val2) : null;
+
+            const givenList = [];
+            if (resp.val1.trim() !== "") givenList.push(resp.val1.trim());
+            if (hasSecond) givenList.push(resp.val2.trim());
+            const givenText = givenList.length > 0 ? givenList.join(" és ") : "— (üres)";
+
+            let points = 0;
+            let note = "";
+            let penaltyApplied = false;
+
+            if (task.answers.length === 1) {
+                // Egymegoldásos feladat (max 2 pont)
+                const correctVal = task.answers[0];
+                const isN1Correct = n1 !== null && !Number.isNaN(n1) && Math.abs(n1 - correctVal) < 1e-9;
+                const isN2Correct = hasSecond && n2 !== null && !Number.isNaN(n2) && Math.abs(n2 - correctVal) < 1e-9;
+
+                if (!hasSecond) {
+                    if (isN1Correct) {
+                        points = 2;
+                        note = "Helyes megoldás!";
+                    } else {
+                        points = 0;
+                        note = "Nem megfelelő válasz.";
+                    }
+                } else {
+                    // Két megoldást adott meg egymegoldásos feladatnál -> 1 büntetőpont
+                    penaltyApplied = true;
+                    if (isN1Correct || isN2Correct) {
+                        points = 1; // 2 pont - 1 büntetőpont
+                        note = "A helyes válasz megvolt, de felesleges második megoldást is megadtál (−1 büntetőpont).";
+                    } else {
+                        points = 0;
+                        note = "Hibás válaszok és felesleges második megoldás.";
+                    }
+                }
+            } else {
+                // Kétmegoldásos feladat (8. feladat, max 3 pont)
+                const [c1, c2] = task.answers;
+                const found = new Set();
+                if (n1 !== null && !Number.isNaN(n1)) {
+                    if (Math.abs(n1 - c1) < 1e-9) found.add(c1);
+                    if (Math.abs(n1 - c2) < 1e-9) found.add(c2);
+                }
+                if (hasSecond && n2 !== null && !Number.isNaN(n2)) {
+                    if (Math.abs(n2 - c1) < 1e-9) found.add(c1);
+                    if (Math.abs(n2 - c2) < 1e-9) found.add(c2);
+                }
+
+                if (found.size === 2) {
+                    points = 3;
+                    note = "Mindkét helyes megoldást megtaláltad!";
+                } else if (found.size === 1) {
+                    points = 2;
+                    note = "Az egyik helyes megoldás megvan, a másik hiányzik (vagy hibás).";
+                } else {
+                    points = 0;
+                    note = "Nem találtad el a megoldásokat.";
+                }
+            }
+
+            return {
+                points,
+                maxPoints: task.maxPoints,
+                givenText,
+                note,
+                penaltyApplied
+            };
+        }
+
+        function evaluateQuiz() {
+            taskScreen.classList.remove("active");
+            resultScreen.classList.add("active");
+            progressWrap.style.visibility = "hidden";
+
+            let totalScore = 0;
+            const maxTotal = tasks.reduce((sum, t) => sum + t.maxPoints, 0);
+            const reviewList = document.getElementById("reviewList");
+            reviewList.innerHTML = "";
+
+            tasks.forEach((task, idx) => {
+                const res = evaluateTask(task, userResponses[idx]);
+                totalScore += res.points;
+
+                const item = document.createElement("div");
+                let statusClass = "bad";
+                if (res.points === res.maxPoints) statusClass = "ok";
+                else if (res.points > 0) statusClass = "partial";
+
+                item.className = `review-item ${statusClass}`;
+                item.innerHTML = `
+                    <div class="review-top">
+                        <span>${task.id}. feladat</span>
+                        <span>${res.points} / ${res.maxPoints} pont</span>
+                    </div>
+                    <div class="review-meta">
+                        <strong>Megadott válaszod:</strong> ${res.givenText}<br>
+                        <strong>Helyes megoldás:</strong> ${task.displayAnswer}<br>
+                        ${res.note}
+                        ${res.penaltyApplied ? '<br><span class="penalty-tag">⚠️ Büntetőpont: felesleges 2. megoldás</span>' : ''}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+
+            const percent = Math.round((totalScore / maxTotal) * 100);
+            document.getElementById("scorePercent").textContent = `${percent}%`;
+            document.getElementById("scoreDetail").textContent = `${totalScore} / ${maxTotal} pont`;
+
+            typesetMath();
+            window.scrollTo(0, 0);
+        }
+
+        function restartQuiz() {
+            userResponses = tasks.map(() => ({
+                val1: "",
+                val2: "",
+                secondOpen: false
+            }));
+            resultScreen.classList.remove("active");
+            startScreen.classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        // Enter billentyű kezelése a gyors haladáshoz
+        ans1.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                if (userResponses[currentIndex].secondOpen) {
+                    ans2.focus();
+                } else {
+                    nextTask();
+                }
+            }
+        });
+
+        ans2.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                nextTask();
+            }
+        });
+    </script>
+</body>
+</html>
