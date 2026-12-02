@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorozatok (1. fázis) – Digitális Gyakorló Felmérő</title>
+    <title>Sorozatok (1. fázis) – Digitális Gyakorló Felmérő (Mód D)</title>
 
     <!-- Hibrid MathJax Konfiguráció (offline / online fallback) -->
     <script>
@@ -107,6 +107,25 @@
             font-weight: 700;
             font-size: 1.15rem;
             color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            user-select: none;
+            cursor: default;
+        }
+
+        .top-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 1rem;
+            cursor: pointer;
+            user-select: none;
         }
 
         .progress-wrap {
@@ -253,6 +272,12 @@
             box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
         }
 
+        .answer-input:disabled {
+            background: #e2e8f0;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
         .second-input-wrap {
             display: none;
             padding: 1rem;
@@ -306,12 +331,17 @@
             font-size: 1.08rem;
             font-weight: 700;
             cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
+            transition: transform 0.1s, background 0.2s, opacity 0.2s;
             touch-action: manipulation;
         }
 
-        .btn:active {
+        .btn:active:not(:disabled) {
             transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         .btn-primary {
@@ -319,7 +349,7 @@
             color: #ffffff;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             background: var(--primary-hover);
         }
 
@@ -328,7 +358,7 @@
             color: #1e293b;
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:hover:not(:disabled) {
             background: var(--secondary-hover);
         }
 
@@ -337,14 +367,16 @@
             color: #ffffff;
         }
 
-        .btn-finish:hover {
+        .btn-finish:hover:not(:disabled) {
             background: #15803d;
         }
 
         .center-actions {
             display: flex;
             justify-content: center;
-            margin-top: 1rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
         }
 
         /* Eredmény képernyő */
@@ -354,7 +386,7 @@
             border-radius: 16px;
             padding: 1.6rem;
             text-align: center;
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.6rem;
         }
 
         .score-percent {
@@ -369,6 +401,92 @@
             font-weight: 600;
             color: #166534;
             margin-top: 0.5rem;
+        }
+
+        /* Mód D – Classroom Igazolókód kártya */
+        .cert-box {
+            background: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            border-radius: 14px;
+            padding: 1.4rem 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .cert-box h2 {
+            margin: 0 0 0.6rem;
+            font-size: 1.25rem;
+            color: #0c4a6e;
+        }
+
+        .cert-warn {
+            background: var(--accent-warn-bg);
+            border-left: 5px solid var(--accent-warn-border);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            color: #713f12;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+        }
+
+        .cert-form {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .cert-form .answer-input {
+            max-width: 340px;
+            font-size: 1.08rem;
+            padding: 0.75rem 0.95rem;
+        }
+
+        .cert-error {
+            color: var(--danger);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .code-result-wrap {
+            display: none;
+            margin-top: 1.1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #7dd3fc;
+        }
+
+        .code-result-wrap.visible {
+            display: block;
+        }
+
+        .code-display {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: #ffffff;
+            border: 2px solid #0284c7;
+            color: #0c4a6e;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            word-break: break-all;
+            margin-bottom: 0.75rem;
+            user-select: all;
+        }
+
+        .copy-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .copy-status {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.95rem;
         }
 
         .review-list {
@@ -464,6 +582,117 @@
             color: #ffffff;
         }
 
+        /* Rejtett Tanári Dekódoló Modál */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 2000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+            padding: 1.5rem;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+        }
+
+        .modal-head h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #334155;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+        }
+
+        .decoder-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.85rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-bottom: 0.9rem;
+        }
+
+        .decoder-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .decoder-table-wrap {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .decoder-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .decoder-table th,
+        .decoder-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+        }
+
+        .decoder-table th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .status-valid {
+            color: #15803d;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-invalid {
+            color: #b91c1c;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 0.75rem 0.5rem;
@@ -475,7 +704,8 @@
                 font-size: 1.12rem;
                 padding: 1.15rem;
             }
-            .answer-input {
+            .answer-input,
+            .cert-form .answer-input {
                 max-width: 100%;
             }
             .btn {
@@ -492,7 +722,10 @@
 
     <div class="app-shell">
         <div class="top-bar">
-            <div class="top-title">Számtani és mértani sorozatok – 1. fázis</div>
+            <div class="top-title" id="teacherTrigger" title="Számtani és mértani sorozatok">
+                <span class="top-icon" aria-hidden="true">∑</span>
+                <span>Számtani és mértani sorozatok – 1. fázis</span>
+            </div>
             <div class="progress-wrap" id="progressWrap" style="visibility: hidden;">
                 <span id="progressText">1 / 9</span>
                 <div class="progress-track">
@@ -505,7 +738,7 @@
         <div class="screen active" id="startScreen">
             <h1>Gyakorló felmérő a dolgozatra</h1>
             <p class="intro-text">
-                Ez a feladatsor az 1. fázis mind a 9 feladattípusát tartalmazza véletlenszerű sorrendben. Minden feladat külön lapon jelenik meg, és a megoldásaid kiértékelését az utolsó lapon fogod látni.
+                Ez a feladatsor az 1. fázis mind a 9 feladattípusát tartalmazza véletlenszerű sorrendben. Minden feladat külön lapon jelenik meg, a megoldásaid kiértékelését és a Classroom-igazolókódot az utolsó lapon kapod meg.
             </p>
 
             <div class="notice-box">
@@ -522,7 +755,7 @@
             </ul>
 
             <div class="center-actions">
-                <button class="btn btn-primary" onclick="startQuiz()">Felmérő indítása ➔</button>
+                <button type="button" class="btn btn-primary" onclick="startQuiz()">Felmérő indítása ➔</button>
             </div>
         </div>
 
@@ -567,11 +800,63 @@
                 <div class="score-detail" id="scoreDetail">0 / 19 pont</div>
             </div>
 
+            <!-- CLASSROOM IGAZOLÓKÓD (MÓD D) -->
+            <div class="cert-box">
+                <h2>Classroom-igazolókód generálása</h2>
+                <div class="cert-warn">
+                    <strong>Figyelem!</strong> Írd be pontosan a teljes nevedet (elgépelés nélkül). Egy teljesítéshez <strong>csak egyetlen egyszer</strong> generálható kód — a gomb megnyomása után a névmező lezárul!
+                </div>
+                <div class="cert-form">
+                    <input type="text" id="studentNameInput" class="answer-input" autocomplete="off" maxlength="40" placeholder="Teljes neved (pl. Kiss Anna)">
+                    <button type="button" class="btn btn-primary" id="generateCodeBtn" onclick="generateVerificationCode()">Igazolókód generálása</button>
+                </div>
+                <div class="cert-error" id="certError">Kérlek, add meg a teljes nevedet (legalább 2 karakter)!</div>
+
+                <div class="code-result-wrap" id="codeResultWrap">
+                    <div class="code-display" id="generatedCodeText"></div>
+                    <div class="copy-row">
+                        <button type="button" class="btn btn-finish" id="copyCodeBtn" onclick="copyVerificationCode()">Kód másolása vágólapra</button>
+                        <span class="copy-status" id="copyStatus"></span>
+                    </div>
+                </div>
+            </div>
+
             <h2>Részletes visszajelzés</h2>
             <div class="review-list" id="reviewList"></div>
 
             <div class="center-actions">
-                <button type="button" class="btn btn-primary" onclick="restartQuiz()">Újrakezdés</button>
+                <button type="button" class="btn btn-secondary" onclick="restartQuiz()">Újrakezdés</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REJTETT TANÁRI DEKÓDOLÓ MODÁL -->
+    <div class="modal-backdrop" id="decoderModal" role="dialog" aria-modal="true" aria-labelledby="decoderTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="decoderTitle">Tanári Dekódoló – Classroom-igazolókódok</h2>
+                <button type="button" class="modal-close" onclick="closeDecoder()" aria-label="Bezárás">×</button>
+            </div>
+            <p style="margin-top:0; color:#475569; font-size:0.95rem;">
+                Illessz be egy vagy több igazolókódot (soronként egyet) a tömeges ellenőrzéshez:
+            </p>
+            <textarea id="decoderInput" class="decoder-textarea" placeholder="S1F-XXXX-XXXX-...&#10;S1F-YYYY-YYYY-..."></textarea>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="runBulkDecode()">Kódok ellenőrzése</button>
+                <button type="button" class="btn btn-secondary" onclick="clearDecoder()">Törlés</button>
+            </div>
+            <div class="decoder-table-wrap" id="decoderOutputWrap" style="display:none;">
+                <table class="decoder-table">
+                    <thead>
+                        <tr>
+                            <th>Státusz</th>
+                            <th>Diák neve</th>
+                            <th>Dátum</th>
+                            <th>Eredmény</th>
+                        </tr>
+                    </thead>
+                    <tbody id="decoderTableBody"></tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -644,6 +929,8 @@
         ];
 
         let currentIndex = 0;
+        let lastEval = { totalScore: 0, maxTotal: 19, percent: 0 };
+        let codeGenerated = false;
         let userResponses = tasks.map(() => ({
             val1: "",
             val2: "",
@@ -666,6 +953,13 @@
         const toggleSecondBtn = document.getElementById("toggleSecondBtn");
         const prevBtn = document.getElementById("prevBtn");
         const nextBtn = document.getElementById("nextBtn");
+
+        const studentNameInput = document.getElementById("studentNameInput");
+        const generateCodeBtn = document.getElementById("generateCodeBtn");
+        const certError = document.getElementById("certError");
+        const codeResultWrap = document.getElementById("codeResultWrap");
+        const generatedCodeText = document.getElementById("generatedCodeText");
+        const copyStatus = document.getElementById("copyStatus");
 
         function typesetMath() {
             if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
@@ -891,7 +1185,7 @@
                         <span>${res.points} / ${res.maxPoints} pont</span>
                     </div>
                     <div class="review-meta">
-                        <strong>Megadott válaszod:</strong> ${res.givenText}<br>
+                        <strong>Megadott válaszod:</strong> ${escapeHtml(res.givenText)}<br>
                         <strong>Helyes megoldás:</strong> ${task.displayAnswer}<br>
                         ${res.note}
                         ${res.penaltyApplied ? '<br><span class="penalty-tag">⚠️ Büntetőpont: felesleges 2. megoldás</span>' : ''}
@@ -901,6 +1195,8 @@
             });
 
             const percent = Math.round((totalScore / maxTotal) * 100);
+            lastEval = { totalScore, maxTotal, percent };
+
             document.getElementById("scorePercent").textContent = `${percent}%`;
             document.getElementById("scoreDetail").textContent = `${totalScore} / ${maxTotal} pont`;
 
@@ -914,11 +1210,329 @@
                 val2: "",
                 secondOpen: false
             }));
+            codeGenerated = false;
+            studentNameInput.value = "";
+            studentNameInput.disabled = false;
+            generateCodeBtn.disabled = false;
+            certError.style.display = "none";
+            codeResultWrap.classList.remove("visible");
+            generatedCodeText.textContent = "";
+            copyStatus.textContent = "";
+
             resultScreen.classList.remove("active");
             startScreen.classList.add("active");
             window.scrollTo(0, 0);
         }
 
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        /* =========================================================
+           MÓD D – TITKOSÍTOTT CLASSROOM-IGAZOLÓKÓD & DEKÓDOLÓ
+           Salt + Stream-XOR + 16 bites CRC ellenőrzőösszeg + Base32
+           ========================================================= */
+        const APP_SECRET = "SRZ1F-M0D-D-2026-K9X";
+        const CODE_PREFIX = "S1F";
+        const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+        function crc16(bytes) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc ^= (bytes[i] << 8);
+                for (let b = 0; b < 8; b++) {
+                    if (crc & 0x8000) {
+                        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                    } else {
+                        crc = (crc << 1) & 0xFFFF;
+                    }
+                }
+            }
+            return crc;
+        }
+
+        function makeKeystream(s0, s1, length) {
+            let state = ((s0 << 8) | s1) ^ 0x9E3779B9;
+            for (let i = 0; i < APP_SECRET.length; i++) {
+                state = Math.imul(state ^ APP_SECRET.charCodeAt(i), 2654435761) >>> 0;
+            }
+            const out = new Uint8Array(length);
+            for (let i = 0; i < length; i++) {
+                state ^= (state << 13) >>> 0;
+                state ^= (state >>> 17) >>> 0;
+                state ^= (state << 5) >>> 0;
+                out[i] = (state >>> 0) & 0xFF;
+            }
+            return out;
+        }
+
+        function base32Encode(bytes) {
+            let bits = 0;
+            let value = 0;
+            let output = "";
+            for (let i = 0; i < bytes.length; i++) {
+                value = (value << 8) | bytes[i];
+                bits += 8;
+                while (bits >= 5) {
+                    output += B32_ALPHABET[(value >>> (bits - 5)) & 31];
+                    bits -= 5;
+                }
+            }
+            if (bits > 0) {
+                output += B32_ALPHABET[(value << (5 - bits)) & 31];
+            }
+            return output;
+        }
+
+        function base32Decode(str) {
+            const clean = str.toUpperCase().replace(/[^A-Z2-7]/g, "");
+            if (clean.length === 0) return null;
+            let bits = 0;
+            let value = 0;
+            const out = [];
+            for (let i = 0; i < clean.length; i++) {
+                const idx = B32_ALPHABET.indexOf(clean[i]);
+                if (idx === -1) return null;
+                value = (value << 5) | idx;
+                bits += 5;
+                if (bits >= 8) {
+                    out.push((value >>> (bits - 8)) & 0xFF);
+                    bits -= 8;
+                }
+            }
+            return new Uint8Array(out);
+        }
+
+        function encodeClassroomCode(name, dateStr, scoreStr, percentStr) {
+            const safeName = name.replace(/\|/g, "").trim();
+            const payload = `${safeName}|${dateStr}|${scoreStr}|${percentStr}`;
+            const plainBytes = new TextEncoder().encode(payload);
+
+            const s0 = Math.floor(Math.random() * 256);
+            const s1 = Math.floor(Math.random() * 256);
+
+            const crcInput = new Uint8Array(2 + plainBytes.length);
+            crcInput[0] = s0;
+            crcInput[1] = s1;
+            crcInput.set(plainBytes, 2);
+            const chk = crc16(crcInput);
+
+            const toEncrypt = new Uint8Array(plainBytes.length + 2);
+            toEncrypt.set(plainBytes, 0);
+            toEncrypt[plainBytes.length] = (chk >>> 8) & 0xFF;
+            toEncrypt[plainBytes.length + 1] = chk & 0xFF;
+
+            const ks = makeKeystream(s0, s1, toEncrypt.length);
+            const finalBytes = new Uint8Array(2 + toEncrypt.length);
+            finalBytes[0] = s0;
+            finalBytes[1] = s1;
+            for (let i = 0; i < toEncrypt.length; i++) {
+                finalBytes[2 + i] = toEncrypt[i] ^ ks[i];
+            }
+
+            const b32 = base32Encode(finalBytes);
+            const groups = b32.match(/.{1,4}/g) || [b32];
+            return `${CODE_PREFIX}-${groups.join("-")}`;
+        }
+
+        function decodeClassroomCode(rawLine) {
+            let trimmed = rawLine.trim();
+            if (!trimmed) return null;
+
+            // Ha a diák "Név: S1F-..." formában másolta be, kiszedjük a kódrészt
+            const prefixIdx = trimmed.toUpperCase().indexOf(CODE_PREFIX + "-");
+            if (prefixIdx !== -1) {
+                trimmed = trimmed.slice(prefixIdx + CODE_PREFIX.length + 1);
+            }
+
+            const bytes = base32Decode(trimmed);
+            if (!bytes || bytes.length < 8) {
+                return { valid: false };
+            }
+
+            const s0 = bytes[0];
+            const s1 = bytes[1];
+            const enc = bytes.slice(2);
+            const ks = makeKeystream(s0, s1, enc.length);
+            const dec = new Uint8Array(enc.length);
+            for (let i = 0; i < enc.length; i++) {
+                dec[i] = enc[i] ^ ks[i];
+            }
+
+            const plainBytes = dec.slice(0, -2);
+            const storedChk = (dec[dec.length - 2] << 8) | dec[dec.length - 1];
+
+            const crcInput = new Uint8Array(2 + plainBytes.length);
+            crcInput[0] = s0;
+            crcInput[1] = s1;
+            crcInput.set(plainBytes, 2);
+            const calcChk = crc16(crcInput);
+
+            if (storedChk !== calcChk) {
+                return { valid: false };
+            }
+
+            let text = "";
+            try {
+                text = new TextDecoder("utf-8", { fatal: true }).decode(plainBytes);
+            } catch (e) {
+                return { valid: false };
+            }
+
+            const parts = text.split("|");
+            if (parts.length !== 4) {
+                return { valid: false };
+            }
+
+            return {
+                valid: true,
+                name: parts[0],
+                date: parts[1],
+                score: parts[2],
+                percent: parts[3]
+            };
+        }
+
+        function getTodayFormatted() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}.${m}.${day}`;
+        }
+
+        function generateVerificationCode() {
+            if (codeGenerated) return;
+            const name = studentNameInput.value.trim();
+            if (name.length < 2) {
+                certError.style.display = "block";
+                studentNameInput.focus();
+                return;
+            }
+            certError.style.display = "none";
+
+            const dateStr = getTodayFormatted();
+            const scoreStr = `${lastEval.totalScore}/${lastEval.maxTotal}`;
+            const percentStr = `${lastEval.percent}%`;
+            const code = encodeClassroomCode(name, dateStr, scoreStr, percentStr);
+
+            codeGenerated = true;
+            studentNameInput.disabled = true;
+            generateCodeBtn.disabled = true;
+            generatedCodeText.textContent = code;
+            codeResultWrap.classList.add("visible");
+            copyStatus.textContent = "";
+        }
+
+        function copyVerificationCode() {
+            const code = generatedCodeText.textContent;
+            if (!code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(() => {
+                    copyStatus.textContent = "Másolva a vágólapra! ✓";
+                }).catch(() => fallbackCopy(code));
+            } else {
+                fallbackCopy(code);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                copyStatus.textContent = "Másolva a vágólapra! ✓";
+            } catch (e) {
+                copyStatus.textContent = "Jelöld ki és másold ki kézzel (Ctrl+C)!";
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* Rejtett Tanári Dekódoló aktiválás (5 gyors kattintás vagy Ctrl+Shift+D) */
+        const teacherTrigger = document.getElementById("teacherTrigger");
+        const decoderModal = document.getElementById("decoderModal");
+        const decoderInput = document.getElementById("decoderInput");
+        const decoderOutputWrap = document.getElementById("decoderOutputWrap");
+        const decoderTableBody = document.getElementById("decoderTableBody");
+
+        let clickTimes = [];
+        teacherTrigger.addEventListener("click", () => {
+            const now = Date.now();
+            clickTimes.push(now);
+            clickTimes = clickTimes.filter(t => now - t < 2000);
+            if (clickTimes.length >= 5) {
+                clickTimes = [];
+                openDecoder();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === "D" || e.key === "d")) {
+                e.preventDefault();
+                openDecoder();
+            } else if (e.key === "Escape" && decoderModal.classList.contains("open")) {
+                closeDecoder();
+            }
+        });
+
+        function openDecoder() {
+            decoderModal.classList.add("open");
+            decoderInput.focus();
+        }
+
+        function closeDecoder() {
+            decoderModal.classList.remove("open");
+        }
+
+        function clearDecoder() {
+            decoderInput.value = "";
+            decoderTableBody.innerHTML = "";
+            decoderOutputWrap.style.display = "none";
+        }
+
+        function runBulkDecode() {
+            const lines = decoderInput.value.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            decoderTableBody.innerHTML = "";
+            if (lines.length === 0) {
+                decoderOutputWrap.style.display = "none";
+                return;
+            }
+
+            lines.forEach(line => {
+                const res = decodeClassroomCode(line);
+                const tr = document.createElement("tr");
+                if (res && res.valid) {
+                    tr.innerHTML = `
+                        <td class="status-valid">✅ HITELES</td>
+                        <td>${escapeHtml(res.name)}</td>
+                        <td>${escapeHtml(res.date)}</td>
+                        <td><strong>${escapeHtml(res.percent)}</strong> (${escapeHtml(res.score)} pont)</td>
+                    `;
+                } else {
+                    tr.innerHTML = `
+                        <td class="status-invalid">❌ HAMIS</td>
+                        <td colspan="3" style="color:#64748b; font-family:monospace; word-break:break-all;">${escapeHtml(line)}</td>
+                    `;
+                }
+                decoderTableBody.appendChild(tr);
+            });
+
+            decoderOutputWrap.style.display = "block";
+        }
+
+        decoderModal.addEventListener("click", (e) => {
+            if (e.target === decoderModal) closeDecoder();
+        });
+
+        /* Enter billentyű kezelése */
         ans1.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 e.preventDefault();
@@ -934,6 +1548,13 @@
             if (e.key === "Enter") {
                 e.preventDefault();
                 nextTask();
+            }
+        });
+
+        studentNameInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                generateVerificationCode();
             }
         });
     </script>
