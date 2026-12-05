@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tábla Engine – Tesztoldal (Másodfokú egyenletek)</title>
+  <link rel="stylesheet" href="../core.css">
+  <script src="../mathjax-loader.js"></script>
+  <script src="../tabla-engine.js"></script>
+</head>
+<body>
+  <div id="tabla-app"></div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var enableTts = params.get('tts') !== '0';
+
+      window.TablaEngine.init({
+        container: '#tabla-app',
+        title: 'Másodfokú egyenletek – Frontális Tábla',
+        flags: {
+          hangos_magyarazat: enableTts
+        },
+        slides: [
+          {
+            type: 'dashboard',
+            layout: 'cards',
+            heading: 'Mai közös feladatok',
+            subtitle: 'Kattints egy feladat kártyájára a lépésenkénti levezetés megnyitásához.',
+            cards: [
+              {
+                badge: '1. feladat',
+                title: 'Hiányos másodfokú egyenlet',
+                prompt: 'Oldd meg a valós számok halmazán: $$x^2 - 9 = 0$$',
+                targetSlideIndex: 1
+              },
+              {
+                badge: '2. feladat',
+                title: 'Szorzattá alakítás / Viète-formulák',
+                prompt: 'Oldd meg a valós számok halmazán: $$x^2 - 5x + 6 = 0$$',
+                targetSlideIndex: 2
+              },
+              {
+                badge: '3. feladat',
+                title: 'Megoldóképlet alkalmazása',
+                prompt: 'Oldd meg a valós számok halmazán: $$2x^2 - 3x - 2 = 0$$',
+                targetSlideIndex: 3
+              }
+            ]
+          },
+          {
+            type: 'derivation',
+            title: '1. feladat – Hiányos másodfokú egyenlet',
+            taskReminder: '1. feladat: Oldd meg a valós számok halmazán az $x^2 - 9 = 0$ egyenletet!',
+            steps: [
+              {
+                type: 'step',
+                label: '1. lépés – Rendezés',
+                html: 'Adjuk hozzá mindkét oldalhoz $9$-et: $$x^2 = 9$$',
+                speech: 'Első lépés: rendezzük az egyenletet, adjunk hozzá kilencet mindkét oldalhoz, így x négyzet egyenlő kilenc.'
+              },
+              {
+                type: 'mistake',
+                label: 'Kérdés / Típushiba',
+                html: 'Csak a $+3$ jó megoldás? Miért nem szabad elfelejteni a negatív gyököt, amikor négyzetgyököt vonunk?',
+                speech: 'Figyelem, tipikus hiba! Amikor négyzetgyököt vonunk, ne felejtsük el a negatív megoldást sem, mert mínusz három négyzete is kilenc.'
+              },
+              {
+                type: 'step',
+                label: '2. lépés – Gyökvonás',
+                html: 'Mindkét oldal négyzetgyökét véve: $$|x| = 3 \\implies x_1 = 3,\\; x_2 = -3$$',
+                speech: 'Második lépés: x abszolút értéke három, ezért a két megoldás három és mínusz három.'
+              }
+            ],
+            redBox: {
+              title: 'Miért nem a megoldóképletet használjuk?',
+              html: 'Mert hiányzik az elsőfokú ($bx$) tag! Közvetlen rendezéssel és gyökvonással sokkal gyorsabb és kevesebb a számolási hibalehetőség.'
+            },
+            checkBox: {
+              title: 'Ellenőrzés',
+              html: '$3^2 - 9 = 9 - 9 = 0$ ✓<br>$(-3)^2 - 9 = 9 - 9 = 0$ ✓',
+              speech: 'Ellenőrzés: három négyzete mínusz kilenc nulla, és mínusz három négyzete mínusz kilenc szintén nulla.'
+            },
+            finalBox: {
+              title: 'Végeredmény',
+              html: '$x_1 = 3, \\quad x_2 = -3$',
+              speech: 'A végeredmény: x egy egyenlő három, x kettő egyenlő mínusz három.'
+            }
+          },
+          {
+            type: 'derivation',
+            title: '2. feladat – Szorzattá alakítás',
+            taskReminder: '2. feladat: Oldd meg a valós számok halmazán az $x^2 - 5x + 6 = 0$ egyenletet!',
+            steps: [
+              {
+                type: 'step',
+                label: '1. lépés – Viète-kapcsolat keresése',
+                html: 'Keressünk két számot, amelyek összege $5$, szorzata pedig $6$: ezek a $2$ és a $3$.',
+                speech: 'Keressünk két olyan számot, amelyek összege öt, szorzata pedig hat. Ez a kettő és a három.'
+              },
+              {
+                type: 'step',
+                label: '2. lépés – Gyöktényezős alak',
+                html: '$$(x - 2)(x - 3) = 0$$',
+                speech: 'Írjuk fel szorzattá alakítva: x mínusz kettő szorozva x mínusz három egyenlő nulla.'
+              },
+              {
+                type: 'mistake',
+                label: 'Kérdés / Típushiba',
+                html: 'Ha a zárójelben $(x - 2)$ szerepel, miért $+2$ a gyök és nem $-2$?',
+                speech: 'Kérdés az osztályhoz: ha a zárójelben x mínusz kettő áll, miért plusz kettő lesz a megoldás?'
+              }
+            ],
+            redBox: {
+              title: 'Miért a Viète-formulák?',
+              html: 'A főegyüttható $a = 1$, a számok pedig kis egészek ($-5$ és $6$). Fejben másodpercek alatt megtalálhatók a gyökök!'
+            },
+            checkBox: {
+              title: 'Ellenőrzés',
+              html: '$2^2 - 5 \\cdot 2 + 6 = 4 - 10 + 6 = 0$ ✓<br>$3^2 - 5 \\cdot 3 + 6 = 9 - 15 + 6 = 0$ ✓',
+              speech: 'Behelyettesítve a kettőt és a hármat is nullát kapunk, mindkét gyök helyes.'
+            },
+            finalBox: {
+              title: 'Végeredmény',
+              html: '$x_1 = 2, \\quad x_2 = 3$',
+              speech: 'A végeredmény: x egy egyenlő kettő, x kettő egyenlő három.'
+            }
+          },
+          {
+            type: 'derivation',
+            title: '3. feladat – Megoldóképlet',
+            taskReminder: '3. feladat: Oldd meg a valós számok halmazán a $2x^2 - 3x - 2 = 0$ egyenletet!',
+            steps: [
+              {
+                type: 'step',
+                label: '1. lépés – Együtthatók leolvasása',
+                html: '$a = 2, \\quad b = -3, \\quad c = -2$',
+                speech: 'Olvassuk le az együtthatókat: a kettő, b mínusz három, c mínusz kettő.'
+              },
+              {
+                type: 'step',
+                label: '2. lépés – Diszkrimináns',
+                html: '$D = b^2 - 4ac = (-3)^2 - 4 \\cdot 2 \\cdot (-2) = 9 + 16 = 25$',
+                speech: 'Számítsuk ki a diszkriminánst: mínusz három négyzete mínusz négyszer kettőször mínusz kettő, azaz kilenc plusz tizenhat, egyenlő huszonöt.'
+              },
+              {
+                type: 'mistake',
+                label: 'Kérdés / Típushiba',
+                html: 'Vigyázz a $-4ac$ előjelére! Ha $c$ negatív, akkor a kivonás összeadássá válik.',
+                speech: 'Vigyázat az előjelre! Mivel c negatív, a mínusz négy a c tag pozitív lesz.'
+              },
+              {
+                type: 'step',
+                label: '3. lépés – Behelyettesítés a megoldóképletbe',
+                html: '$$x_{1,2} = \\frac{3 \\pm \\sqrt{25}}{2 \\cdot 2} = \\frac{3 \\pm 5}{4}$$',
+                speech: 'Helyettesítsünk be: három plusz mínusz gyök huszonöt osztva néggyel.'
+              }
+            ],
+            redBox: {
+              title: 'Miért a megoldóképlet?',
+              html: 'Mert a főegyüttható $a = 2 \\neq 1$, így az egész számú gyöktényezős bontás kevésbé kézenfekvő; a megoldóképlet biztosan célba ér.'
+            },
+            checkBox: {
+              title: 'Ellenőrzés',
+              html: '$x_1 = 2$: $2\\cdot 4 - 6 - 2 = 0$ ✓<br>$x_2 = -\\frac{1}{2}$: $2\\cdot\\frac{1}{4} + \\frac{3}{2} - 2 = 0$ ✓',
+              speech: 'Ellenőrzés alapján a kettő és a mínusz egyketted is kielégíti az egyenletet.'
+            },
+            finalBox: {
+              title: 'Végeredmény',
+              html: '$x_1 = 2, \\quad x_2 = -\\frac{1}{2}$',
+              speech: 'A végeredmény: kettő és mínusz egyketted.'
+            }
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

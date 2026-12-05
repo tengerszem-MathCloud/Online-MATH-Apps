@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyakorló Engine – Tesztoldal</title>
+  <link rel="stylesheet" href="../core.css">
+  <script src="../mathjax-loader.js"></script>
+  <script src="../grokking-evaluator.js"></script>
+  <script src="../crypto-classroom.js"></script>
+  <script src="../gyakorlo-engine.js"></script>
+</head>
+<body>
+  <div id="gyakorlo-app"></div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var isMinimal = params.get('minimal') === '1';
+
+      window.GyakorloEngine.init({
+        container: '#gyakorlo-app',
+        title: isMinimal ? 'Gyakorló (Minimál mód)' : 'Másodfokú egyenletek – Gyakorló',
+        topicId: 'masodfoku-demo',
+        tasksUrl: './sample-tasks.json',
+        flags: {
+          feladatbank_sorsolas: !isMinimal,
+          idozito: !isMinimal,
+          begepeles_teszt: !isMinimal,
+          adaptiv_fading: !isMinimal,
+          classroom_kod: !isMinimal
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

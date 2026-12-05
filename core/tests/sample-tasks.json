@@ -1,0 +1,149 @@
+{
+  "topic": "Másodfokú egyenletek gyakorló",
+  "levels": {
+    "1": {
+      "formulaHint": "$x^2 + px + q = 0 \\implies x_1 + x_2 = -p,\\; x_1 \\cdot x_2 = q$",
+      "gridOpacity": 1.0
+    },
+    "2": {
+      "formulaHint": "$x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+      "gridOpacity": 0.6
+    },
+    "3": {
+      "formulaHint": "$D = b^2 - 4ac$",
+      "gridOpacity": 0.25
+    },
+    "4": {
+      "formulaHint": "",
+      "gridOpacity": 0.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "quad-l1-1",
+      "level": 1,
+      "prompt": "Oldd meg a valós számok halmazán: $x^2 - 5x + 6 = 0$",
+      "inputs": [
+        { "label": "$x_1 =$", "placeholder": "" },
+        { "label": "$x_2 =$", "placeholder": "" }
+      ],
+      "answers": ["2", "3"],
+      "orderIndependent": true,
+      "errorRules": [
+        {
+          "type": "sign_error",
+          "hint": "Majdnem! A számértékek jók, de ellenőrizd az előjeleket: $(x - 2)(x - 3) = 0$ esetén a gyökök pozitívak."
+        },
+        {
+          "type": "partial_correct",
+          "hint": "Az egyik gyök pontos! A másik megtalálásához használd, hogy $x_1 + x_2 = 5$ és $x_1 \\cdot x_2 = 6$."
+        },
+        {
+          "type": "fallback",
+          "hint": "Keress két olyan számot, amelyek összege $5$, szorzata pedig $6$ (Viète-formulák)."
+        }
+      ],
+      "solution": "Gyöktényezős alak: $(x - 2)(x - 3) = 0$, innen $x_1 = 2$ és $x_2 = 3$."
+    },
+    {
+      "id": "quad-l1-2",
+      "level": 1,
+      "prompt": "Oldd meg a valós számok halmazán: $x^2 - 9 = 0$",
+      "inputs": [
+        { "label": "$x_1 =$", "placeholder": "" },
+        { "label": "$x_2 =$", "placeholder": "" }
+      ],
+      "answers": ["3", "-3"],
+      "orderIndependent": true,
+      "errorRules": [
+        {
+          "type": "exact",
+          "match": ["3;3", "-3;-3"],
+          "hint": "Két azonos számot adtál meg! Ne feledd, hogy $x^2 = 9$ esetén a pozitív és a negatív gyök is megoldás."
+        },
+        {
+          "type": "partial_correct",
+          "hint": "Az egyik gyök jó! Mi a párja, amelynek a négyzete szintén $9$?"
+        },
+        {
+          "type": "fallback",
+          "hint": "Rendezd át az egyenletet $x^2 = 9$ alakra, majd vonj négyzetgyököt mindkét oldalból!"
+        }
+      ],
+      "solution": "$x^2 = 9 \\implies |x| = 3$, tehát $x_1 = 3$ és $x_2 = -3$."
+    },
+    {
+      "id": "quad-l2-1",
+      "level": 2,
+      "prompt": "Oldd meg a valós számok halmazán: $x^2 + x - 6 = 0$",
+      "inputs": [
+        { "label": "$x_1 =$", "placeholder": "" },
+        { "label": "$x_2 =$", "placeholder": "" }
+      ],
+      "answers": ["2", "-3"],
+      "orderIndependent": true,
+      "errorRules": [
+        {
+          "type": "sign_error",
+          "hint": "Az abszolút értékek jók, de az előjelek felcserélődtek! A gyökök összege $x_1 + x_2 = -1$."
+        },
+        {
+          "type": "partial_correct",
+          "hint": "Az egyik gyök helyes, ellenőrizd a másikat: a szorzatuk $-6$."
+        },
+        {
+          "type": "fallback",
+          "hint": "Számítsd ki a diszkriminánst: $D = 1^2 - 4 \\cdot 1 \\cdot (-6) = 25$, majd helyettesíts a megoldóképletbe!"
+        }
+      ],
+      "solution": "$(x + 3)(x - 2) = 0$, innen $x_1 = 2$ és $x_2 = -3$."
+    },
+    {
+      "id": "quad-l3-1",
+      "level": 3,
+      "prompt": "Oldd meg a valós számok halmazán: $2x^2 - 3x - 2 = 0$",
+      "inputs": [
+        { "label": "$x_1 =$", "placeholder": "" },
+        { "label": "$x_2 =$", "placeholder": "" }
+      ],
+      "answers": ["2", "-1/2"],
+      "orderIndependent": true,
+      "errorRules": [
+        {
+          "type": "sign_error",
+          "hint": "A számértékek stimmelnek, de ellenőrizd az előjeleket a $\\frac{-b \\pm \\sqrt{D}}{2a}$ képletben!"
+        },
+        {
+          "type": "partial_correct",
+          "hint": "Az egyik gyök jó! A tört gyöknél figyelj arra, hogy a nevező $2a = 4$."
+        },
+        {
+          "type": "fallback",
+          "hint": "Itt $a = 2, b = -3, c = -2$, tehát $D = 9 + 16 = 25$, és $x_{1,2} = \\frac{3 \\pm 5}{4}$."
+        }
+      ],
+      "solution": "$D = 25$, $x_{1,2} = \\frac{3 \\pm 5}{4}$, így $x_1 = 2$ és $x_2 = -\\frac{1}{2}$."
+    },
+    {
+      "id": "quad-l4-1",
+      "level": 4,
+      "prompt": "Oldd meg a valós számok halmazán: $x^2 - 4x + 4 = 0$ (egyetlen valós gyök)",
+      "inputs": [
+        { "label": "$x =$", "placeholder": "" }
+      ],
+      "answers": ["2"],
+      "orderIndependent": false,
+      "errorRules": [
+        {
+          "type": "sign_error",
+          "hint": "Figyelj a középső tag előjelére: $x^2 - 4x + 4 = (x - 2)^2 = 0$."
+        },
+        {
+          "type": "fallback",
+          "hint": "Vedd észre a teljes négyzetet: $a^2 - 2ab + b^2 = (a - b)^2$!"
+        }
+      ],
+      "solution": "$(x - 2)^2 = 0 \\implies x = 2$."
+    }
+  ]
+}
