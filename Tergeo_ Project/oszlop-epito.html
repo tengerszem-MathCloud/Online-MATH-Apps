@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Négyzetes oszlop-építő (1×1×2 / 1×1×3) — 3D Térgeometria</title>
+  <link rel="stylesheet" href="core/builder.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="builder-viewport"></div>
+  <div id="builder-ui"></div>
+
+  <script>
+    window.BUILDER_CONFIG = {
+      core_3d_sandbox: true,
+      cube_mode: false,
+      prism_mode: true,
+      prism_ratio_selector: true,
+      orientation_controls: true,
+      dashed_hidden_edges_toggle: true,
+      internal_edges_toggle: true,
+      camera_presets: true,
+      clean_png_export: true,
+      volume_surface_panel: false,
+      hangos_magyarazat: false,
+      feladatbank_sorsolas: false,
+      idozito: false,
+      begepeles_teszt: false,
+      adaptiv_fading: false,
+      classroom_kod: false
+    };
+  </script>
+  <script type="module" src="core/main.js"></script>
+</body>
+</html>
