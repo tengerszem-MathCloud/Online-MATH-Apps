@@ -1,0 +1,787 @@
+{
+  "tema_id": "sorozatok_osszeg",
+  "tema_cim": "Számtani és mértani sorozatok összege",
+  "feladat_ido_limit_mp": 240,
+  "tipusok": [
+    {
+      "tipus_id": 1,
+      "szint": "2.6",
+      "nev": "Mértani sorozat: hányados (q) keresése az első három tag összegéből",
+      "bemenet_tipus": "ket_gyok_halmaz",
+      "altalanos_hibak": [
+        {
+          "feltetel": "csak_egy_gyok",
+          "uzenet": "Csak az egyik lehetséges hányadost adtad meg! Mivel $a_1 + a_1 q + a_1 q^2 = S_3$ egy másodfokú egyenletet ad, és nincs szöveges megkötés, mindkét valós gyököt (pontosvesszővel elválasztva, pl. 5; -6) meg kell adni."
+        },
+        {
+          "feltetel": "forditott_elojel",
+          "uzenet": "Ellenőrizd a másodfokú egyenlet megoldóképletét! A $q^2 + q - c = 0$ egyenletben a $q$ együtthatója $+1$, így a gyökök összege $-1$ kell legyen."
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t1_v1",
+          "feladat": "Egy mértani sorozat első tagja $3$, az első három tagjának összege pedig $93$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["5", "-6"],
+          "hibajelzesek": {
+            "5": "Az $5$ jó megoldás ($3 + 15 + 75 = 93$), de van egy negatív megoldás is! Add meg mindkettőt (pl. 5; -6).",
+            "-6": "A $-6$ jó megoldás ($3 - 18 + 108 = 93$), de van egy pozitív megoldás is! Add meg mindkettőt (pl. 5; -6).",
+            "-5": "Előjelhiba a megoldóképletben: a $q^2 + q - 30 = 0$ egyenlet gyökei $5$ és $-6$.",
+            "6": "Előjelhiba a megoldóképletben: a $q^2 + q - 30 = 0$ egyenlet gyökei $5$ és $-6$."
+          }
+        },
+        {
+          "id": "t1_v2",
+          "feladat": "Egy mértani sorozat első tagja $4$, az első három tagjának összege pedig $28$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["2", "-3"],
+          "hibajelzesek": {
+            "2": "A $2$ jó megoldás ($4 + 8 + 16 = 28$), de keresd meg a negatív gyököt is ($q^2 + q - 6 = 0$)!",
+            "-3": "A $-3$ jó megoldás ($4 - 12 + 36 = 28$), de keresd meg a pozitív gyököt is ($q^2 + q - 6 = 0$)!",
+            "-2": "Előjelhiba: a $q^2 + q - 6 = 0$ egyenlet gyökeinek összege $-1$, tehát $q_1 = 2$ és $q_2 = -3$.",
+            "3": "Előjelhiba: a $q^2 + q - 6 = 0$ egyenlet gyökeinek összege $-1$, tehát $q_1 = 2$ és $q_2 = -3$."
+          }
+        },
+        {
+          "id": "t1_v3",
+          "feladat": "Egy mértani sorozat első tagja $5$, az első három tagjának összege pedig $65$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["3", "-4"],
+          "hibajelzesek": {
+            "3": "A $3$ helyes ($5 + 15 + 45 = 65$), de van egy negatív megoldás is a $q^2 + q - 12 = 0$ egyenletből!",
+            "-4": "A $-4$ helyes ($5 - 20 + 80 = 65$), de van egy pozitív megoldás is a $q^2 + q - 12 = 0$ egyenletből!",
+            "-3": "Előjelhiba: $1 + q + q^2 = 13 \\Rightarrow q^2 + q - 12 = 0$, amelynek gyökei $3$ és $-4$.",
+            "4": "Előjelhiba: $1 + q + q^2 = 13 \\Rightarrow q^2 + q - 12 = 0$, amelynek gyökei $3$ és $-4$."
+          }
+        },
+        {
+          "id": "t1_v4",
+          "feladat": "Egy mértani sorozat első tagja $2$, az első három tagjának összege pedig $42$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["4", "-5"],
+          "hibajelzesek": {
+            "4": "A $4$ helyes ($2 + 8 + 32 = 42$), de add meg a negatív megoldást is!",
+            "-5": "A $-5$ helyes ($2 - 10 + 50 = 42$), de add meg a pozitív megoldást is!",
+            "-4": "Előjelhiba: $q^2 + q - 20 = 0$ gyökei $4$ és $-5$.",
+            "5": "Előjelhiba: $q^2 + q - 20 = 0$ gyökei $4$ és $-5$."
+          }
+        },
+        {
+          "id": "t1_v5",
+          "feladat": "Egy mértani sorozat első tagja $6$, az első három tagjának összege pedig $42$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["2", "-3"],
+          "hibajelzesek": {
+            "2": "A $2$ helyes ($6 + 12 + 24 = 42$), de van egy negatív gyök is!",
+            "-3": "A $-3$ helyes ($6 - 18 + 54 = 42$), de van egy pozitív gyök is!",
+            "-2": "Előjelhiba: a $6$-tal való osztás után $q^2 + q - 6 = 0$, gyökei $2$ és $-3$.",
+            "3": "Előjelhiba: a $6$-tal való osztás után $q^2 + q - 6 = 0$, gyökei $2$ és $-3$."
+          }
+        },
+        {
+          "id": "t1_v6",
+          "feladat": "Egy mértani sorozat első tagja $2$, az első három tagjának összege pedig $86$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["6", "-7"],
+          "hibajelzesek": {
+            "6": "A $6$ helyes ($2 + 12 + 72 = 86$), de keresd meg a negatív gyököt is!",
+            "-7": "A $-7$ helyes ($2 - 14 + 98 = 86$), de keresd meg a pozitív gyököt is!",
+            "-6": "Előjelhiba: $q^2 + q - 42 = 0$ gyökei $6$ és $-7$.",
+            "7": "Előjelhiba: $q^2 + q - 42 = 0$ gyökei $6$ és $-7$."
+          }
+        },
+        {
+          "id": "t1_v7",
+          "feladat": "Egy mértani sorozat első tagja $3$, az első három tagjának összege pedig $39$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["3", "-4"],
+          "hibajelzesek": {
+            "3": "A $3$ helyes ($3 + 9 + 27 = 39$), de add meg a másik gyököt is!",
+            "-4": "A $-4$ helyes ($3 - 12 + 48 = 39$), de add meg a másik gyököt is!",
+            "-3": "Előjelhiba: $q^2 + q - 12 = 0$ gyökei $3$ és $-4$.",
+            "4": "Előjelhiba: $q^2 + q - 12 = 0$ gyökei $3$ és $-4$."
+          }
+        },
+        {
+          "id": "t1_v8",
+          "feladat": "Egy mértani sorozat első tagja $4$, az első három tagjának összege pedig $84$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["4", "-5"],
+          "hibajelzesek": {
+            "4": "A $4$ helyes ($4 + 16 + 64 = 84$), de add meg a negatív megoldást is!",
+            "-5": "A $-5$ helyes ($4 - 20 + 100 = 84$), de add meg a pozitív megoldást is!",
+            "-4": "Előjelhiba: $q^2 + q - 20 = 0$ gyökei $4$ és $-5$.",
+            "5": "Előjelhiba: $q^2 + q - 20 = 0$ gyökei $4$ és $-5$."
+          }
+        },
+        {
+          "id": "t1_v9",
+          "feladat": "Egy mértani sorozat első tagja $7$, az első három tagjának összege pedig $91$. Mennyi lehet a sorozat hányadosa?",
+          "valaszok": ["3", "-4"],
+          "hibajelzesek": {
+            "3": "A $3$ helyes ($7 + 21 + 63 = 91$), de add meg a negatív megoldást is!",
+            "-4": "A $-4$ helyes ($7 - 28 + 112 = 91$), de add meg a pozitív megoldást is!",
+            "-3": "Előjelhiba: $q^2 + q - 12 = 0$ gyökei $3$ és $-4$.",
+            "4": "Előjelhiba: $q^2 + q - 12 = 0$ gyökei $3$ és $-4$."
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 2,
+      "szint": "2.3",
+      "nev": "Számtani sorozat: kezdő tag (a_1) keresése az összegből",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "nem_osztott_kettovel",
+          "uzenet": "A bővített összegképletben $2a_1$ szerepel! A végén ne felejtsd el elosztani $2$-vel, hogy megkapd magát az $a_1$ értéket."
+        },
+        {
+          "feltetel": "n_szorzo_hiba",
+          "uzenet": "Vigyázz: az $S_n = \\frac{2a_1 + (n-1)d}{2} \\cdot n$ képletben a $(n-1)d$ taggal kell számolni, nem $n \\cdot d$-vel!"
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t2_v1",
+          "feladat": "Egy számtani sorozat első tíz tagjának összege $310$, a differenciája pedig $6$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "8": "Ez még a $2a_1$ értéke ($62 - 54 = 8$)! Oszd el $2$-vel, hogy megkapd az $a_1$-et.",
+            "1": "Valószínűleg $10 \\cdot 6 = 60$-nal számoltál $(10-1) \\cdot 6 = 54$ helyett.",
+            "35": "Előjelhiba az átrendezésnél: a $54$-et kivonni kell a $62$-ből, nem hozzáadni."
+          }
+        },
+        {
+          "id": "t2_v2",
+          "feladat": "Egy számtani sorozat első nyolc tagjának összege $164$, a differenciája pedig $5$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "6": "Ez a $2a_1$ értéke ($41 - 35 = 6$)! Oszd el $2$-vel.",
+            "0.5": "Figyelj: $(8-1) \\cdot 5 = 35$, nem pedig $8 \\cdot 5 = 40$."
+          }
+        },
+        {
+          "id": "t2_v3",
+          "feladat": "Egy számtani sorozat első tizenkét tagjának összege $348$, a differenciája pedig $4$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["7"],
+          "hibajelzesek": {
+            "14": "Ez a $2a_1$ értéke ($58 - 44 = 14$)! Oszd el $2$-vel.",
+            "5": "Figyelj: $(12-1) \\cdot 4 = 44$, nem pedig $12 \\cdot 4 = 48$."
+          }
+        },
+        {
+          "id": "t2_v4",
+          "feladat": "Egy számtani sorozat első tíz tagjának összege $70$, a differenciája pedig $-4$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["25"],
+          "hibajelzesek": {
+            "50": "Ez a $2a_1$ értéke! Oszd el $2$-vel.",
+            "-11": "Előjelhiba: $2a_1 + 9 \\cdot (-4) = 14 \\Rightarrow 2a_1 - 36 = 14$, tehát a $36$-ot hozzá kell adni a $14$-hez!"
+          }
+        },
+        {
+          "id": "t2_v5",
+          "feladat": "Egy számtani sorozat első kilenc tagjának összege $270$, a differenciája pedig $7$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["2"],
+          "hibajelzesek": {
+            "4": "Ez a $2a_1$ értéke ($60 - 56 = 4$)! Oszd el $2$-vel.",
+            "-13": "Előjelhiba a $270 = \\frac{2a_1 + 56}{2} \\cdot 9$ egyenlet rendezésekor: először szorozz $2$-vel és ossz $9$-cel ($60 = 2a_1 + 56$)."
+          }
+        },
+        {
+          "id": "t2_v6",
+          "feladat": "Egy számtani sorozat első tizennégy tagjának összege $343$, a differenciája pedig $3$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "10": "Ez a $2a_1$ értéke ($49 - 39 = 10$)! Oszd el $2$-vel.",
+            "3.5": "Figyelj: $(14-1) \\cdot 3 = 39$, nem $14 \\cdot 3 = 42$."
+          }
+        },
+        {
+          "id": "t2_v7",
+          "feladat": "Egy számtani sorozat első tizenegy tagjának összege $77$, a differenciája pedig $-5$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["32"],
+          "hibajelzesek": {
+            "64": "Ez a $2a_1$ értéke! Oszd el $2$-vel.",
+            "-18": "Előjelhiba: $\\frac{2a_1 - 50}{2} \\cdot 11 = 77 \\Rightarrow 2a_1 - 50 = 14$, így $2a_1 = 64$."
+          }
+        },
+        {
+          "id": "t2_v8",
+          "feladat": "Egy számtani sorozat első tizenhat tagjának összege $384$, a differenciája pedig $2$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["9"],
+          "hibajelzesek": {
+            "18": "Ez a $2a_1$ értéke ($48 - 30 = 18$)! Oszd el $2$-vel.",
+            "8": "Figyelj: $(16-1) \\cdot 2 = 30$, nem $16 \\cdot 2 = 32$."
+          }
+        },
+        {
+          "id": "t2_v9",
+          "feladat": "Egy számtani sorozat első tizenöt tagjának összege $570$, a differenciája pedig $6$. Mennyi a sorozat kezdő tagja?",
+          "valaszok": ["-4"],
+          "hibajelzesek": {
+            "-8": "Ez a $2a_1$ értéke ($76 - 84 = -8$)! Oszd el $2$-vel.",
+            "4": "Előjelhiba: $76 - 84 = -8$, így a kezdő tag negatív lesz ($a_1 = -4$)."
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 3,
+      "szint": "2.8",
+      "nev": "Mértani sorozat: tagok számának (n) keresése az összegből",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "plusz_egy_kitevo",
+          "uzenet": "Nem kell hozzáadni $1$-et! Az összegképletben $q^n$ szerepel (nem $q^{n-1}$, mint az $n$-edik tag képletében)."
+        },
+        {
+          "feltetel": "nevezo_szorzas_hiba",
+          "uzenet": "Ne felejts el átszorozni a $(q - 1)$ nevezővel, mielőtt hozzáadod az $1$-et!"
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t3_v1",
+          "feladat": "Egy mértani sorozat első tagja $5$, kvóciense $3$. A sorozat első néhány tagjának összege $200$. Hány tagot adtunk össze?",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "5": "Összekeverted az $a_n = a_1 \\cdot q^{n-1}$ képlettel: az összegképletben közvetlenül $3^n = 81$ szerepel, tehát $n = 4$.",
+            "81": "A $81$ még a $3^n$ értéke! Melyik hatványra kell emelni a $3$-at, hogy $81$-et kapj?"
+          }
+        },
+        {
+          "id": "t3_v2",
+          "feladat": "Egy mértani sorozat első tagja $3$, kvóciense $2$. A sorozat első néhány tagjának összege $189$. Hány tagot adtunk össze?",
+          "valaszok": ["6"],
+          "hibajelzesek": {
+            "7": "Az összegképletben közvetlenül $2^n = 64$ szerepel, nem kell hozzáadni $1$-et!",
+            "64": "A $64$ a $2^n$ értéke ($2^6 = 64$), így $n = 6$."
+          }
+        },
+        {
+          "id": "t3_v3",
+          "feladat": "Egy mértani sorozat első tagja $2$, kvóciense $4$. A sorozat első néhány tagjának összege $170$. Hány tagot adtunk össze?",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "5": "A $4^n = 256$ egyenletből közvetlenül $n = 4$ adódik, nem kell $1$-et hozzáadni!",
+            "256": "A $256$ a $4^n$ értéke ($4^4 = 256$), így a válasz $4$."
+          }
+        },
+        {
+          "id": "t3_v4",
+          "feladat": "Egy mértani sorozat első tagja $4$, kvóciense $3$. A sorozat első néhány tagjának összege $484$. Hány tagot adtunk össze?",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "6": "A $3^n = 243$ egyenletből közvetlenül $n = 5$ adódik.",
+            "243": "A $243$ a $3^n$ értéke ($3^5 = 243$), így $n = 5$."
+          }
+        },
+        {
+          "id": "t3_v5",
+          "feladat": "Egy mértani sorozat első tagja $7$, kvóciense $2$. A sorozat első néhány tagjának összege $217$. Hány tagot adtunk össze?",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "6": "A $2^n = 32$ egyenletből közvetlenül $n = 5$ adódik.",
+            "32": "A $32$ a $2^n$ értéke ($2^5 = 32$), így $n = 5$."
+          }
+        },
+        {
+          "id": "t3_v6",
+          "feladat": "Egy mértani sorozat első tagja $6$, kvóciense $5$. A sorozat első néhány tagjának összege $186$. Hány tagot adtunk össze?",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "4": "Az $5^n = 125$ egyenletből közvetlenül $n = 3$ adódik.",
+            "125": "A $125$ az $5^n$ értéke ($5^3 = 125$), így $n = 3$."
+          }
+        },
+        {
+          "id": "t3_v7",
+          "feladat": "Egy mértani sorozat első tagja $3$, kvóciense $4$. A sorozat első néhány tagjának összege $63$. Hány tagot adtunk össze?",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "4": "A $4^n = 64$ egyenletből közvetlenül $n = 3$ adódik.",
+            "64": "A $64$ a $4^n$ értéke ($4^3 = 64$), így $n = 3$."
+          }
+        },
+        {
+          "id": "t3_v8",
+          "feladat": "Egy mértani sorozat első tagja $5$, kvóciense $2$. A sorozat első néhány tagjának összege $635$. Hány tagot adtunk össze?",
+          "valaszok": ["7"],
+          "hibajelzesek": {
+            "8": "A $2^n = 128$ egyenletből közvetlenül $n = 7$ adódik.",
+            "128": "A $128$ a $2^n$ értéke ($2^7 = 128$), így $n = 7$."
+          }
+        },
+        {
+          "id": "t3_v9",
+          "feladat": "Egy mértani sorozat első tagja $2$, kvóciense $3$. A sorozat első néhány tagjának összege $242$. Hány tagot adtunk össze?",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "6": "A $3^n = 243$ egyenletből közvetlenül $n = 5$ adódik.",
+            "243": "A $243$ a $3^n$ értéke ($3^5 = 243$), így $n = 5$."
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 4,
+      "szint": "2.1",
+      "nev": "Számtani sorozat: első n tag összegének (S_n) kiszámítása",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "pozitiv_elojel_hiba",
+          "uzenet": "Mivel a sorozat csökkenő ($d < 0$), a későbbi tagok negatívak, így a teljes összeg is negatív előjelű lesz!"
+        },
+        {
+          "feltetel": "felezes_lemaradt",
+          "uzenet": "Ne felejts el osztani $2$-vel az $S_n = \\frac{2a_1 + (n-1)d}{2} \\cdot n$ képletben!"
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t4_v1",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $11$, különbsége $-3$. Számítsd ki a sorozat első tizenkét tagjának összegét!",
+          "valaszok": ["-66"],
+          "hibajelzesek": {
+            "66": "Előjelhiba: $22 + 11 \\cdot (-3) = -11$, ezért a szorzat negatív ($-66$).",
+            "-132": "Elfelejtettél osztani $2$-vel az összegképletben!",
+            "-84": "Figyelj: a képletben $(12-1) \\cdot (-3) = -33$ szerepel, nem $12 \\cdot (-3) = -36$."
+          }
+        },
+        {
+          "id": "t4_v2",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $15$, különbsége $-4$. Számítsd ki a sorozat első tíz tagjának összegét!",
+          "valaszok": ["-30"],
+          "hibajelzesek": {
+            "30": "Előjelhiba: $30 + 9 \\cdot (-4) = -6$, ezért az összeg $-30$.",
+            "-60": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v3",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $18$, különbsége $-5$. Számítsd ki a sorozat első tizenegy tagjának összegét!",
+          "valaszok": ["-77"],
+          "hibajelzesek": {
+            "77": "Előjelhiba: $36 + 10 \\cdot (-5) = -14$, így $\\frac{-14}{2} \\cdot 11 = -77$.",
+            "-154": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v4",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $9$, különbsége $-2$. Számítsd ki a sorozat első tizennégy tagjának összegét!",
+          "valaszok": ["-56"],
+          "hibajelzesek": {
+            "56": "Előjelhiba: $18 + 13 \\cdot (-2) = -8$, így $(-8) \\cdot 7 = -56$.",
+            "-112": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v5",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $20$, különbsége $-6$. Számítsd ki a sorozat első kilenc tagjának összegét!",
+          "valaszok": ["-36"],
+          "hibajelzesek": {
+            "36": "Előjelhiba: $40 + 8 \\cdot (-6) = -8$, így $\\frac{-8}{2} \\cdot 9 = -36$.",
+            "-72": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v6",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $14$, különbsége $-4$. Számítsd ki a sorozat első tizenhárom tagjának összegét!",
+          "valaszok": ["-130"],
+          "hibajelzesek": {
+            "130": "Előjelhiba: $28 + 12 \\cdot (-4) = -20$, így $(-10) \\cdot 13 = -130$.",
+            "-260": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v7",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $8$, különbsége $-3$. Számítsd ki a sorozat első tíz tagjának összegét!",
+          "valaszok": ["-55"],
+          "hibajelzesek": {
+            "55": "Előjelhiba: $16 + 9 \\cdot (-3) = -11$, így $(-11) \\cdot 5 = -55$.",
+            "-110": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v8",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $25$, különbsége $-7$. Számítsd ki a sorozat első tizenkét tagjának összegét!",
+          "valaszok": ["-162"],
+          "hibajelzesek": {
+            "162": "Előjelhiba: $50 + 11 \\cdot (-7) = -27$, így $(-27) \\cdot 6 = -162$.",
+            "-324": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        },
+        {
+          "id": "t4_v9",
+          "feladat": "Egy csökkenő számtani sorozat kezdő tagja $12$, különbsége $-5$. Számítsd ki a sorozat első nyolc tagjának összegét!",
+          "valaszok": ["-44"],
+          "hibajelzesek": {
+            "44": "Előjelhiba: $24 + 7 \\cdot (-5) = -11$, így $(-11) \\cdot 4 = -44$.",
+            "-88": "Elfelejtettél osztani $2$-vel az összegképletben!"
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 5,
+      "szint": "2.5",
+      "nev": "Számtani sorozat: differencia (d) keresése az összegből",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "a1_duplazas_hiba",
+          "uzenet": "A bővített összegképletben $2a_1$ szerepel! Ellenőrizd, hogy kétszeresét vontad-e ki a kezdő tagnak."
+        },
+        {
+          "feltetel": "n_osztas_hiba",
+          "uzenet": "A $d$ együtthatója $(n-1)$, nem pedig $n$!"
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t5_v1",
+          "feladat": "Egy számtani sorozat első tagja $7$, az első tizennégy tagjának összege pedig $462$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "52": "Ez még a $13d$ értéke ($66 - 14 = 52$)! Oszd el $13$-mal.",
+            "-4": "Előjelhiba: $66 - 14 = +52$, ezért $d$ pozitív ($4$)."
+          }
+        },
+        {
+          "id": "t5_v2",
+          "feladat": "Egy számtani sorozat első tagja $5$, az első tizenkét tagjának összege pedig $258$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "33": "Ez még a $11d$ értéke ($43 - 10 = 33$)! Oszd el $11$-gyel."
+          }
+        },
+        {
+          "id": "t5_v3",
+          "feladat": "Egy számtani sorozat első tagja $4$, az első tíz tagjának összege pedig $265$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "45": "Ez még a $9d$ értéke ($53 - 8 = 45$)! Oszd el $9$-cel."
+          }
+        },
+        {
+          "id": "t5_v4",
+          "feladat": "Egy számtani sorozat első tagja $9$, az első tizenhat tagjának összege pedig $384$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["2"],
+          "hibajelzesek": {
+            "30": "Ez még a $15d$ értéke ($48 - 18 = 30$)! Oszd el $15$-tel."
+          }
+        },
+        {
+          "id": "t5_v5",
+          "feladat": "Egy számtani sorozat első tagja $3$, az első tizenegy tagjának összege pedig $363$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["6"],
+          "hibajelzesek": {
+            "60": "Ez még a $10d$ értéke ($66 - 6 = 60$)! Oszd el $10$-zel."
+          }
+        },
+        {
+          "id": "t5_v6",
+          "feladat": "Egy számtani sorozat első tagja $40$, az első tíz tagjának összege pedig $220$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["-4"],
+          "hibajelzesek": {
+            "4": "Előjelhiba: $44 - 80 = -36$, ezért a sorozat csökkenő és $d = -4$!",
+            "-36": "Ez még a $9d$ értéke! Oszd el $9$-cel."
+          }
+        },
+        {
+          "id": "t5_v7",
+          "feladat": "Egy számtani sorozat első tagja $8$, az első tizenöt tagjának összege pedig $435$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "42": "Ez még a $14d$ értéke ($58 - 16 = 42$)! Oszd el $14$-gyel."
+          }
+        },
+        {
+          "id": "t5_v8",
+          "feladat": "Egy számtani sorozat első tagja $6$, az első nyolc tagjának összege pedig $244$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["7"],
+          "hibajelzesek": {
+            "49": "Ez még a $7d$ értéke ($61 - 12 = 49$)! Oszd el $7$-tel."
+          }
+        },
+        {
+          "id": "t5_v9",
+          "feladat": "Egy számtani sorozat első tagja $35$, az első tizenkét tagjának összege pedig $222$. Határozd meg a sorozat differenciáját!",
+          "valaszok": ["-3"],
+          "hibajelzesek": {
+            "3": "Előjelhiba: $37 - 70 = -33$, így $d = -3$!",
+            "-33": "Ez még a $11d$ értéke! Oszd el $11$-gyel."
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 6,
+      "szint": "2.4",
+      "nev": "Mértani sorozat: kezdő tag (a_1) keresése az összegből",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "nem_osztott_nevezovel",
+          "uzenet": "Ellenőrizd a $\\frac{q^n - 1}{q - 1}$ tört értékét! A számlálót el kell osztani $(q - 1)$-gyel."
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t6_v1",
+          "feladat": "Egy mértani sorozat első hat tagjának összege $252$, a hányadosa pedig $2$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "63": "A $63$ az $a_1$ együtthatója ($2^6 - 1 = 63$)! Oszd el a $252$-t $63$-mal."
+          }
+        },
+        {
+          "id": "t6_v2",
+          "feladat": "Egy mértani sorozat első négy tagjának összege $200$, a hányadosa pedig $3$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["5"],
+          "hibajelzesek": {
+            "40": "A $40$ az $a_1$ együtthatója ($\\frac{3^4 - 1}{3 - 1} = 40$)! Oszd el a $200$-at $40$-nel.",
+            "2.5": "Elfelejtettél osztani $(3 - 1) = 2$-vel az összegképlet törtjében!"
+          }
+        },
+        {
+          "id": "t6_v3",
+          "feladat": "Egy mértani sorozat első öt tagjának összege $217$, a hányadosa pedig $2$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["7"],
+          "hibajelzesek": {
+            "31": "A $31$ az $a_1$ együtthatója ($2^5 - 1 = 31$)! Oszd el a $217$-et $31$-gyel."
+          }
+        },
+        {
+          "id": "t6_v4",
+          "feladat": "Egy mértani sorozat első három tagjának összege $126$, a hányadosa pedig $4$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["6"],
+          "hibajelzesek": {
+            "21": "A $21$ az $a_1$ együtthatója ($\\frac{4^3 - 1}{4 - 1} = 21$)! Oszd el a $126$-ot $21$-gyel.",
+            "2": "Elfelejtettél osztani $(4 - 1) = 3$-mal a törtben!"
+          }
+        },
+        {
+          "id": "t6_v5",
+          "feladat": "Egy mértani sorozat első négy tagjának összege $165$, a hányadosa pedig $2$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["11"],
+          "hibajelzesek": {
+            "15": "A $15$ az $a_1$ együtthatója ($2^4 - 1 = 15$)! Oszd el a $165$-öt $15$-tel."
+          }
+        },
+        {
+          "id": "t6_v6",
+          "feladat": "Egy mértani sorozat első három tagjának összege $124$, a hányadosa pedig $5$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["4"],
+          "hibajelzesek": {
+            "31": "A $31$ az $a_1$ együtthatója ($\\frac{5^3 - 1}{5 - 1} = 31$)! Oszd el a $124$-et $31$-gyel.",
+            "1": "Elfelejtettél osztani $(5 - 1) = 4$-gyel a törtben!"
+          }
+        },
+        {
+          "id": "t6_v7",
+          "feladat": "Egy mértani sorozat első öt tagjának összege $242$, a hányadosa pedig $3$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["2"],
+          "hibajelzesek": {
+            "121": "A $121$ az $a_1$ együtthatója ($\\frac{3^5 - 1}{3 - 1} = 121$)! Oszd el a $242$-t $121$-gyel.",
+            "1": "Elfelejtettél osztani $(3 - 1) = 2$-vel a törtben!"
+          }
+        },
+        {
+          "id": "t6_v8",
+          "feladat": "Egy mértani sorozat első négy tagjának összege $-45$, a hányadosa pedig $-2$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["9"],
+          "hibajelzesek": {
+            "-9": "Előjelhiba: $\\frac{(-2)^4 - 1}{-2 - 1} = \\frac{15}{-3} = -5$, és $-45 : (-5) = +9$!",
+            "-5": "A $-5$ az $a_1$ együtthatója! Oszd el a $-45$-öt $-5$-tel."
+          }
+        },
+        {
+          "id": "t6_v9",
+          "feladat": "Egy mértani sorozat első hat tagjának összege $189$, a hányadosa pedig $2$. Számítsd ki a sorozat első tagját!",
+          "valaszok": ["3"],
+          "hibajelzesek": {
+            "63": "A $63$ az $a_1$ együtthatója ($2^6 - 1 = 63$)! Oszd el a $189$-et $63$-mal."
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 7,
+      "szint": "2.7",
+      "nev": "Számtani sorozat: tagok számának (n) keresése az összegből (másodfokú egyenlet)",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "negativ_gyok_megadva",
+          "uzenet": "A tagszám csak pozitív egész szám lehet ($n \\in \\mathbb{Z}^+$)! A negatív vagy nem egész gyököt el kell vetni."
+        },
+        {
+          "feltetel": "ketto_szorzas_lemaradt",
+          "uzenet": "A tört eltüntetéséhez a $2$-vel való átszorzáskor az $S_n$ oldalt is meg kell szorozni $2$-vel!"
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t7_v1",
+          "feladat": "Egy számtani sorozat első tagja $2$, különbsége $5$. A sorozat első néhány tagjának összege $198$. Hány tagot adtunk össze?",
+          "valaszok": ["9"],
+          "hibajelzesek": {
+            "-8.8": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A pozitív egész gyököt ($n = 9$) add meg.",
+            "-8,8": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A pozitív egész gyököt ($n = 9$) add meg."
+          }
+        },
+        {
+          "id": "t7_v2",
+          "feladat": "Egy számtani sorozat első tagja $3$, különbsége $4$. A sorozat első néhány tagjának összege $136$. Hány tagot adtunk össze?",
+          "valaszok": ["8"],
+          "hibajelzesek": {
+            "-8.5": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A pozitív egész gyök a $8$.",
+            "-8,5": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A pozitív egész gyök a $8$."
+          }
+        },
+        {
+          "id": "t7_v3",
+          "feladat": "Egy számtani sorozat első tagja $4$, különbsége $3$. A sorozat első néhány tagjának összege $175$. Hány tagot adtunk össze?",
+          "valaszok": ["10"],
+          "hibajelzesek": {
+            "-11.67": "A tagszám csak pozitív egész lehet ($n = 10$)!"
+          }
+        },
+        {
+          "id": "t7_v4",
+          "feladat": "Egy számtani sorozat első tagja $1$, különbsége $6$. A sorozat első néhány tagjának összege $133$. Hány tagot adtunk össze?",
+          "valaszok": ["7"],
+          "hibajelzesek": {
+            "-6.33": "A tagszám csak pozitív egész lehet ($n = 7$)!"
+          }
+        },
+        {
+          "id": "t7_v5",
+          "feladat": "Egy számtani sorozat első tagja $5$, különbsége $2$. A sorozat első néhány tagjának összege $165$. Hány tagot adtunk össze?",
+          "valaszok": ["11"],
+          "hibajelzesek": {
+            "-15": "A $-15$ az egyenlet másik gyöke, de a tagszám csak pozitív egész lehet ($n = 11$)!"
+          }
+        },
+        {
+          "id": "t7_v6",
+          "feladat": "Egy számtani sorozat első tagja $3$, különbsége $5$. A sorozat első néhány tagjának összege $164$. Hány tagot adtunk össze?",
+          "valaszok": ["8"],
+          "hibajelzesek": {
+            "-8.2": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A helyes válasz $8$.",
+            "-8,2": "A tagszám nem lehet negatív tört ($n \\in \\mathbb{Z}^+$)! A helyes válasz $8$."
+          }
+        },
+        {
+          "id": "t7_v7",
+          "feladat": "Egy számtani sorozat első tagja $6$, különbsége $4$. A sorozat első néhány tagjának összege $198$. Hány tagot adtunk össze?",
+          "valaszok": ["9"],
+          "hibajelzesek": {
+            "-11": "A $-11$ az egyenlet másik gyöke, de a tagszám csak pozitív egész lehet ($n = 9$)!"
+          }
+        },
+        {
+          "id": "t7_v8",
+          "feladat": "Egy számtani sorozat első tagja $2$, különbsége $3$. A sorozat első néhány tagjának összege $222$. Hány tagot adtunk össze?",
+          "valaszok": ["12"],
+          "hibajelzesek": {
+            "-12.33": "A tagszám csak pozitív egész lehet ($n = 12$)!"
+          }
+        },
+        {
+          "id": "t7_v9",
+          "feladat": "Egy számtani sorozat első tagja $7$, különbsége $2$. A sorozat első néhány tagjának összege $160$. Hány tagot adtunk össze?",
+          "valaszok": ["10"],
+          "hibajelzesek": {
+            "-16": "A $-16$ az egyenlet másik gyöke, de a tagszám csak pozitív egész lehet ($n = 10$)!"
+          }
+        }
+      ]
+    },
+    {
+      "tipus_id": 8,
+      "szint": "2.2",
+      "nev": "Mértani sorozat: váltakozó előjelű sorozat első n tagjának összege",
+      "bemenet_tipus": "egyetlen_szam",
+      "altalanos_hibak": [
+        {
+          "feltetel": "elojel_hiba",
+          "uzenet": "Vigyázz a negatív alapú hatvány és a nevező előjelére! Páratlan kitevőnél $(-q)^n$ negatív, párosnál pozitív, a nevezőben pedig $q - 1$ is negatív."
+        }
+      ],
+      "variansok": [
+        {
+          "id": "t8_v1",
+          "feladat": "Egy mértani sorozat kezdő tagja $4$, kvóciense $-3$. Határozd meg a sorozat első öt tagjának összegét!",
+          "valaszok": ["244"],
+          "hibajelzesek": {
+            "-244": "Előjelhiba: $(-3)^5 - 1 = -244$, a nevező pedig $-3 - 1 = -4$, így két negatív szám hányadosa pozitív ($+244$)!",
+            "-121": "Figyelj: a nevezőben $-3 - 1 = -4$ szerepel, nem $-3 + 1 = -2$."
+          }
+        },
+        {
+          "id": "t8_v2",
+          "feladat": "Egy mértani sorozat kezdő tagja $3$, kvóciense $-2$. Határozd meg a sorozat első hat tagjának összegét!",
+          "valaszok": ["-63"],
+          "hibajelzesek": {
+            "63": "Előjelhiba: páros kitevőnél $(-2)^6 = +64$, így a számláló $+63$, a nevező $-2 - 1 = -3$, tehát az összeg negatív ($-63$)!"
+          }
+        },
+        {
+          "id": "t8_v3",
+          "feladat": "Egy mértani sorozat kezdő tagja $5$, kvóciense $-2$. Határozd meg a sorozat első öt tagjának összegét!",
+          "valaszok": ["55"],
+          "hibajelzesek": {
+            "-55": "Előjelhiba: $(-2)^5 - 1 = -33$, a nevező pedig $-2 - 1 = -3$, így a hányados pozitív ($+55$)!"
+          }
+        },
+        {
+          "id": "t8_v4",
+          "feladat": "Egy mértani sorozat kezdő tagja $2$, kvóciense $-3$. Határozd meg a sorozat első négy tagjának összegét!",
+          "valaszok": ["-40"],
+          "hibajelzesek": {
+            "40": "Előjelhiba: $(-3)^4 = +81$, a számláló $+80$, a nevező $-3 - 1 = -4$, ezért az eredmény $-40$!"
+          }
+        },
+        {
+          "id": "t8_v5",
+          "feladat": "Egy mértani sorozat kezdő tagja $6$, kvóciense $-2$. Határozd meg a sorozat első négy tagjának összegét!",
+          "valaszok": ["-30"],
+          "hibajelzesek": {
+            "30": "Előjelhiba: $(-2)^4 = +16$, a számláló $+15$, a nevező $-2 - 1 = -3$, ezért az eredmény $-30$!"
+          }
+        },
+        {
+          "id": "t8_v6",
+          "feladat": "Egy mértani sorozat kezdő tagja $3$, kvóciense $-4$. Határozd meg a sorozat első három tagjának összegét!",
+          "valaszok": ["39"],
+          "hibajelzesek": {
+            "-39": "Előjelhiba: $(-4)^3 - 1 = -65$, a nevező pedig $-4 - 1 = -5$, ezért az eredmény $+39$!"
+          }
+        },
+        {
+          "id": "t8_v7",
+          "feladat": "Egy mértani sorozat kezdő tagja $7$, kvóciense $-2$. Határozd meg a sorozat első öt tagjának összegét!",
+          "valaszok": ["77"],
+          "hibajelzesek": {
+            "-77": "Előjelhiba: $(-2)^5 - 1 = -33$, a nevező pedig $-2 - 1 = -3$, ezért az eredmény $+77$!"
+          }
+        },
+        {
+          "id": "t8_v8",
+          "feladat": "Egy mértani sorozat kezdő tagja $5$, kvóciense $-3$. Határozd meg a sorozat első négy tagjának összegét!",
+          "valaszok": ["-100"],
+          "hibajelzesek": {
+            "100": "Előjelhiba: $(-3)^4 = +81$, a számláló $+80$, a nevező $-3 - 1 = -4$, ezért az eredmény $-100$!"
+          }
+        },
+        {
+          "id": "t8_v9",
+          "feladat": "Egy mértani sorozat kezdő tagja $2$, kvóciense $-4$. Határozd meg a sorozat első négy tagjának összegét!",
+          "valaszok": ["-102"],
+          "hibajelzesek": {
+            "102": "Előjelhiba: $(-4)^4 = +256$, a számláló $+255$, a nevező $-4 - 1 = -5$, ezért az eredmény $-102$!"
+          }
+        }
+      ]
+    }
+  ]
+}
